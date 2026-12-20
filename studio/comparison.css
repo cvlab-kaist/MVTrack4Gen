@@ -1,0 +1,10 @@
+#lab-stage > .lab-top{justify-content:center}
+#lab-stage .lab-picture{position:relative;display:block;width:100%}
+#lab-stage .lab-picture::after{
+ content:"";position:absolute;inset:auto 0 0;height:11%;pointer-events:none;
+ border-radius:0 0 10px 10px;
+ background:linear-gradient(transparent,rgba(255,255,255,.36));
+ backdrop-filter:blur(2px);
+ mask-image:linear-gradient(transparent,#000);
+}
+@media(max-width:700px){#lab-stage .lab-picture::after{border-radius:0 0 7px 7px}}

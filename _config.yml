@@ -1,0 +1,10 @@
+# Keep the original files in Git. Full 4D data is served from the pinned source.
+# The current player uses its own Kite walk and tracked Car shadow video files.
+exclude:
+  - README.md
+  - assets
+  - videos/README.md
+  - videos/diverse
+  - videos/iphone
+  - videos/compare/kite-walk_cam09
+  - videos/compare/car-shadow_cam02/ours_recammaster_track.mp4

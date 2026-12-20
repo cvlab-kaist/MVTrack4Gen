@@ -1,0 +1,40 @@
+#input-depth #depth-stage{width:100%;background:#edf1f6;isolation:isolate}
+#input-depth.joint-space .depth-hint{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+#input-depth .space-layers{
+ display:flex;align-items:center;position:absolute;bottom:7px;left:50%;transform:translateX(-50%);
+ box-shadow:0 1px 8px #0e20392e;background:#fffffff5;border:1px solid #cdd6e6;padding:2px;
+ max-width:calc(100% - 16px);width:max-content;white-space:nowrap
+}
+#input-depth .space-layers button{display:inline-flex;gap:5px;align-items:center;font-size:12px;color:#14203b;padding:6px 10px}
+#input-depth .space-layers button[aria-pressed=true]{color:white;background:#1c2b45}
+#input-depth.view-tint button[data-space=ref]::before,#input-depth.view-tint button[data-space=gen]::before{
+ content:"";display:inline-block;width:8px;height:8px;border-radius:100%;background:#1ca3ec
+}
+#input-depth.view-tint button[data-space=gen]::before{background:#f88537}
+#input-depth .depth-toolbar{justify-content:space-between;gap:3px}
+#input-depth .space-readout{
+ display:flex;align-items:baseline;flex-wrap:wrap;min-width:0;
+ font-size:13px;line-height:1.35;color:#354667;white-space:nowrap
+}
+#input-depth #depth-name{font-weight:650;color:#1c2b45}
+#input-depth #depth-color-label::before{content:"·";margin:0 .45em;color:#697589}
+#input-depth #depth-counter{margin-left:1.1em;color:#56667e;font-size:.92em;font-variant-numeric:tabular-nums}
+#input-depth [hidden]{display:none!important}
+#input-depth:is(:fullscreen,.expanded){background:#fff}
+#input-depth .glass-arrow{color:white;background:#061a32b3}
+@container(max-width:460px){
+ #input-depth .space-readout{font-size:12px}
+ #input-depth #depth-counter{font-size:11px;margin-left:.7em}
+ #input-depth .depth-actions{gap:2px}
+ #input-depth .depth-actions button{width:28px;height:28px}
+ #input-depth .space-layers{bottom:4px}
+ #input-depth .space-layers button{padding:5px 7px;font-size:11px}
+}
+@container(max-width:365px){
+ #input-depth .space-readout{font-size:11px}
+ #input-depth #depth-counter{font-size:10.5px}
+}
+@container(max-width:335px){
+ #input-depth .depth-actions button{width:24px;height:26px}
+ #input-depth .depth-actions{gap:1px}
+}

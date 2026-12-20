@@ -1,0 +1,111 @@
+#tldr {
+  display:grid;
+  align-items:baseline;
+  gap:clamp(20px,3vw,44px);
+  grid-template-columns:auto minmax(0,1fr);
+  border-top:0;
+  padding-block:clamp(30px,4.2vw,64px);
+}
+#tldr h2 {font-size:clamp(25px,2.3vw,32px);letter-spacing:-.045em}
+#tldr p {margin:0;font-size:clamp(17px,1.48vw,20px);line-height:1.65;color:var(--ink);text-wrap:pretty}
+#tldr strong {color:var(--blue);white-space:nowrap}
+#method .takeaway + h2 {margin-top:clamp(44px,6vw,88px)}
+#method .analysis-pair {margin-bottom:0}
+#paper-contents {--text-inset:max(12px,env(safe-area-inset-left,0px))}
+#paper-contents summary {
+  font-size:15px;
+  font-weight:650;
+  gap:10px;
+  padding-block:12px;
+  padding-left:var(--text-inset);
+  list-style:none;
+}
+#paper-contents summary::-webkit-details-marker {display:none}
+#paper-contents summary::after {
+  content:"";
+  width:6px;
+  height:6px;
+  transform:translateY(-2px) rotate(45deg);
+  border:solid currentColor;
+  border-width:0 1.5px 1.5px 0;
+}
+#paper-contents details[open] summary::after {transform:translateY(2px) rotate(225deg)}
+#content-links {
+  display:grid;
+  gap:0;
+  grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));
+  border-left:1px solid var(--line);
+  font:500 14px/1.35 Inter,system-ui,sans-serif;
+  letter-spacing:-.015em;
+}
+#content-links a {
+  display:block;
+  padding:11px 0 11px calc(var(--text-inset) - 1px);
+  border:0;
+  color:var(--soft);
+}
+#content-links a:hover,#content-links a:focus-visible {color:var(--blue)}
+#content-links a[aria-current] {color:var(--ink);font-weight:650}
+#content-links a[aria-current]::after {
+  display:block;
+  left:-1px;
+  top:12%;
+  width:3px;
+  height:76%;
+  border-radius:2px;
+  background:var(--blue);
+}
+@media (min-width:1200px) {
+  /* Reserve only the part of the rail that does not fit in the existing gutter. */
+  article {--rail:clamp(0px,calc(1710px - 100vw),150px);padding-left:var(--rail)}
+  #paper-contents {
+    position:sticky;
+    top:clamp(20px,calc(50vh - 210px),260px);
+    margin:0;
+    width:155px;
+    height:0;
+    left:0;
+    transform:translateX(calc(0px - var(--rail)));
+  }
+  #paper-contents details {max-height:calc(100dvh - 40px);overflow-y:auto;padding-right:4px}
+  #paper-contents summary {font-size:14px}
+  #content-links {grid-template-columns:1fr}
+  #content-links a {padding-block:8px}
+}
+@media (max-width:1199px) {
+  #paper-contents {padding-top:10px;border-bottom:1px solid var(--line)}
+  #paper-contents details[open] {padding-bottom:14px}
+  #content-links {width:min(90%,1100px)}
+  #content-links a[aria-current] {color:var(--blue)}
+  #content-links a[aria-current]::after {display:none}
+}
+@media (max-width:700px) {
+  #tldr {grid-template-columns:1fr;gap:10px}
+  #content-links {grid-template-columns:1fr 1fr}
+}
+#generated-title {
+  padding-top:clamp(26px,3.2vw,44px);
+  border-top:1px solid var(--line);
+  font-size:clamp(28px,3.25vw,41px);
+}
+#generated-results #gallery {padding-top:clamp(14px,1.8vw,24px);border:0}
+#content-links .result-links {grid-column:1/-1;min-width:0}
+#contents-results {
+  display:block;
+  padding:8px 0 4px calc(var(--text-inset) - 1px);
+  font-size:13px;
+  font-weight:650;
+  color:var(--ink);
+}
+#content-links .result-links a {padding-left:calc(var(--text-inset) + 9px)}
+@media (min-width:1200px) {
+  #content-links .result-links a {font-size:13px;padding-block:7px}
+  #paper-contents {top:clamp(20px,calc(50vh - 224px),260px)}
+}
+@media (max-width:1199px) {
+  #content-links .result-links {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));
+  }
+  #contents-results {grid-column:1/-1;font-size:14px}
+}

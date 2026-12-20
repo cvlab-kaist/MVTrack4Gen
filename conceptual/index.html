@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#ffffff">
+ <title>Any free target view · MVTrack4Gen</title>
+ <link rel="stylesheet" href="style.css?v=1220f">
+ <script defer src="story.js?v=1220f"></script>
+ <script defer src="embed.js?v=1220f"></script>
+</head>
+<body>
+ <svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="orbit-icon" viewBox="0 0 24 24"><ellipse transform="rotate(-28 12 12)" cx="12" cy="12" rx="11" ry="5"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><circle cx="18" cy="5.4" r="1.65" fill="white"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+  <symbol id="playpath" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></symbol>
+  <symbol id="pausepath" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="return" viewBox="0 0 24 24"><path d="M3.5 10a8.5 8.5 0 1 1 2.5 8M3.5 4v6H10"/></symbol>
+  <symbol id="drag" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4m12-8 4 4-4 4"/></symbol>
+ </svg>
+ <main class="wrap">
+  <div id="viewer" aria-busy="true">
+   <div class="stage">
+    <section class="column center">
+      <h2>Conceptual 3D</h2>
+      <div class="model">
+       <span id="input-state">Reference video</span>
+       <canvas id="orbit" tabindex="0" aria-label="Orbit around the hiker. Click and drag horizontally or vertically. Scroll to zoom, Escape to release. Use arrow keys to move, plus or minus to zoom and Home to reset."></canvas>
+       <div id="projected">
+        <canvas id="pick-a" width="320" height="400" tabindex="0" aria-label="Camera A, reference video. Choose a marked point. Arrow keys change the point and Enter confirms."></canvas>
+       </div>
+       <div id="drag-tip" hidden><svg viewBox="0 0 45 29" aria-hidden="true"><path d="M3 9Q14 0 26 6m-3-5 4 5-6 2"/><path class="finger" d="M11 17v-7a1.8 1.8 0 0 1 3.6 0v5c0-2.2 3.5-2.2 3.5-.3 0-1.8 3.6-1.8 3.6.4 0-1.5 3.4-1.4 3.4.7 0 5-.7 7.6-2.7 11h-10c-1-3-4-4.3-6.5-8.3-1.2-2.1 1-3.6 2.4-2.1l2.7 2.1z"/></svg><span class="drag-label">Drag a camera<span> to change the view</span></span><span class="select-label">Select a camera<span> to see its view</span></span></div>
+       <div id="busy" role="status">Preparing the 3D scene…</div>
+      </div>
+    </section>
+    <section class="column last">
+      <h2><b class="key">1</b> <span id="viewnumber">Any free target view</span></h2>
+      <div class="window">
+        <canvas id="result" tabindex="0" aria-label="Any free target view. Drag to move. Click then scroll, or pinch, to zoom. Escape releases the wheel. Select the hand, sleeve or boot."></canvas>
+        <canvas id="labels" aria-hidden="true"></canvas>
+
+        <output id="angles"></output>
+        <div class="zoombar"><button id="out" aria-label="Zoom out"><svg><use href="#minus"/></svg></button><button id="scale" aria-label="Reset zoom">1.0×</button><button id="in" aria-label="Zoom in"><svg><use href="#plus"/></svg></button></div>
+      </div>
+      <div class="foot"><span id="status"></span>
+       <select id="feature" aria-label="Tracked point"><option value="85820">Hand</option><option value="81844">Sleeve</option><option value="95825">Boot</option></select>
+      </div>
+    </section>
+   <canvas id="rays" aria-hidden="true"></canvas>
+    <div class="guide-title"><i></i>Any free target view</div>
+    <video id="lead" playsinline muted preload="none" aria-label="A reference video and its matching point in a second camera. Two rays meet on a synthetic hiker. The fourth step shows the motion from any free target view."></video>
+    <nav id="chapters" aria-label="Choose a step">
+      <button><b>1</b><span>Reference video</span></button>
+      <button aria-describedby="point-lesson"><b>2</b><span>Matching points</span></button>
+      <button aria-describedby="point-lesson"><b>3</b><span>Conceptual 3D</span></button>
+      <button aria-describedby="lesson"><b>4</b><span>Any free target view</span></button>
+    </nav>
+    <div class="note">Synthetic ground truth</div>
+   </div>
+   <div class="tools">
+     <button id="play" aria-label="Play"><svg><use href="#playpath"/></svg></button>
+     <button id="repeat" title="Replay from the beginning" aria-label="Replay from the beginning"><svg><use href="#return"/></svg><span>Replay</span></button>
+     <input aria-label="Video and target view timeline" type="range" min="0" max="25" step="0.05" id="timeline" value="0">
+     <output id="film-time" aria-live="off">0:00 / 0:25</output>
+     <div class="view-tools">
+       <button id="skip" class="primary">Try target view <svg><use href="#arrow"/></svg></button>
+       <button id="auto" aria-pressed="false"><svg><use href="#orbit-icon"/></svg>Auto motion</button>
+       <button id="reset">Reset view</button>
+     </div>
+   </div>
+   <div class="lessons">
+    <p id="point-lesson">With <strong>two calibrated cameras</strong>, we can locate a <b>3D point</b> from a pair of <strong>matching image points</strong>.</p>
+    <p id="lesson" role="note" aria-label="Training the model to generate video and track points together helps it learn 4D motion."><span>Training the model to <strong>generate video</strong> and <strong>track points</strong> together helps it learn <b>4D motion</b>.</span><span class="concise" aria-hidden="true">Video and point tracks teach <b>4D motion</b>.</span></p>
+   </div>
+   <div class="camera-list" role="group" aria-label="Choose camera"></div>
+     <section class="intro">
+    <div>
+    <p id="instruct" aria-live="polite">Follow the same point as the camera moves.</p></div>
+  </section>
+      <div class="foot"><span id="hint"><svg><use href="#drag"/></svg>Click, then scroll to zoom. Press Esc to release.</span></div>
+  </div>
+ </main>
+</body>
+</html>

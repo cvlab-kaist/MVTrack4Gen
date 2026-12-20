@@ -1,0 +1,168 @@
+*{box-sizing:border-box}
+:root{--ink:#192541;--blue:#2d57df;--muted:#566988;color:var(--ink);background:white;font:16px/1.4 Inter,Arial,sans-serif}
+body,h2,p{margin:0}html.embedded{overflow:hidden}[hidden]{display:none!important}
+button,select{color:inherit;font:600 14px Inter,Arial,sans-serif;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;padding:0;min-height:34px;letter-spacing:-.015em}
+button:hover,button[aria-pressed=true]{color:var(--blue)}
+button:focus-visible,canvas:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #779df2;outline-offset:-2px}
+button:disabled,select:disabled{opacity:.5;cursor:default}
+svg{height:18px;width:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:100%;max-width:1500px;margin:auto;display:flow-root}
+.stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:radial-gradient(ellipse at 13% 60%,#e1f6f5,transparent 44%),radial-gradient(ellipse at 88% 55%,#e0e9fc,transparent 51%),radial-gradient(ellipse at 50% 50%,#e9eefc,#fcfdfd)}
+.center,.model,.last,#projected,#rays,#labels,#lead,.guide-title,#chapters,.note{position:absolute}
+.center{inset:0}
+.model{top:6.45555%;left:0;width:100%;height:88.2%}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+canvas:active{cursor:grabbing}
+#projected,#rays,#labels{inset:0;pointer-events:none}
+#projected canvas{position:absolute;top:0;left:0;width:auto;height:auto;transform-origin:0 0;pointer-events:none;box-shadow:0 5px 9px #1934682b;border-radius:4%}
+#projected #pick-a{pointer-events:auto;cursor:crosshair}
+#rays{z-index:3}
+#lead{inset:0;width:100%;height:100%;display:block;z-index:5;background:#f0f4fa;cursor:pointer;object-fit:contain;touch-action:pan-y}
+/* The final film pose and the prepared camera planes coincide. Swap
+   layers directly, without blending two full-resolution scenes. */
+.live #lead{visibility:hidden;pointer-events:none}
+.stage{contain:layout paint;isolation:isolate}
+.center h2,.guide-title,.last h2{position:absolute;top:4.3%;font-size:1.83vw;line-height:1;font-weight:700;letter-spacing:-.025em;pointer-events:none;white-space:nowrap;transform:translate(-50%,-50%)}
+.center h2{left:12%}.guide-title,.last h2{color:var(--blue);left:84.3%;display:flex;align-items:center;gap:.76vw}
+.guide-title i{width:.94vw;height:.94vw;background:currentColor;border-radius:100%}
+#input-state{position:absolute;top:0;left:0;white-space:nowrap;pointer-events:none;font-size:1.36vw;color:#007676;font-weight:600;z-index:4}
+.last{inset:0;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .38s ease,visibility .38s}
+.open .last{opacity:1;visibility:visible}
+.open .guide-title{visibility:hidden}
+.last h2{left:78%}
+.key{display:grid;place-items:center;color:white;background:var(--blue);border-radius:100%;width:1.85vw;height:1.85vw;font-size:1.14vw}
+.window{position:absolute;left:58.8%;width:38.6%;top:10.7%;height:66%;overflow:hidden;border-radius:.8vw;background:#e8eef4;pointer-events:auto}
+.zoombar,#angles{position:absolute;right:2.6%;display:flex;align-items:center;bottom:3.5%;border-radius:5px;background:#152442c9;color:white;z-index:6}
+#angles{top:3.5%;bottom:auto;pointer-events:none;font-size:clamp(10px,1vw,14px);padding:3px 8px;border-radius:15px}
+.zoombar button{font-size:13px;color:white;min-width:35px}.zoombar button:hover{background:#fff3}
+.last .foot{position:absolute;top:78.5%;left:58.8%;width:38.6%;pointer-events:auto}
+.foot,.intro,.tools{display:flex;align-items:center;gap:12px;justify-content:space-between;color:var(--muted)}
+#status,#feature{font-size:clamp(12px,1.18vw,16px);font-weight:500}
+#status::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--marker);margin-right:7px}
+#busy{position:absolute;inset:0;display:grid;place-items:center;color:#374e70;pointer-events:none}
+.preparing #busy{z-index:9;background:#ffffffb8}
+#drag-tip{position:absolute;left:0;top:0;z-index:4;pointer-events:none;font-size:clamp(12px,1.48vw,22px);font-weight:600;letter-spacing:-.02em;display:flex;align-items:center;color:#1c45bc;text-shadow:0 1px #fff,0 -1px #fff}
+#drag-tip:not(.suggest-camera) .select-label,#drag-tip.suggest-camera .drag-label{display:none}
+#drag-tip.suggest-camera{padding:3px 7px;border-radius:8px;background:#fffffff2;box-shadow:0 1px 6px #1934681a}
+#drag-tip svg{width:3.7vw;height:2.9vw;overflow:visible;stroke-width:1.7}
+.finger{fill:#fff;animation:suggest 2.6s ease-in-out infinite}
+@keyframes suggest{0%,70%,100%{transform:translateX(-5px)}33%{transform:translate(10px,-3px)}}
+#chapters{left:4.4%;right:1.4%;top:88.8%;height:7.1%;z-index:8;display:flex}
+#chapters button{flex:1;justify-content:flex-start;padding-left:1.24vw;gap:1.1vw;line-height:1;font-size:1.3vw;min-height:0;color:var(--muted);white-space:nowrap}
+#chapters b{display:grid;place-items:center;width:1.88vw;height:1.88vw;font-size:1vw;border-radius:100%;background:#d6e0f0}
+#chapters [aria-current=step]{color:var(--ink)}
+#chapters [aria-current=step] b{background:var(--blue);color:white}
+#chapters button:hover{background:#eff5ff87;text-decoration:underline;text-underline-offset:3px;color:var(--blue)}
+.note{left:0;right:0;top:95.9%;text-align:center;font-size:.95vw;color:#576b8e;pointer-events:none}
+main:not(.live):not(.early) #chapters button:not(:hover):not(:focus-visible){opacity:0}
+.early #chapters{border-radius:.45vw;background:#142342a8}
+.early #chapters button{color:white}
+.early #chapters b{color:var(--ink)}
+.tools{margin-top:9px;gap:17px;justify-content:flex-start;padding:5px 2px}
+.view-tools{display:flex;align-items:center;justify-content:flex-end;gap:16px;flex:0 0 238px;min-height:38px;white-space:nowrap}
+#film-time{width:6em;text-align:right}
+.tools output{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tools input{flex:1;min-width:0;accent-color:var(--blue);margin:0;cursor:pointer;touch-action:pan-y}
+#play{border-radius:50%;color:white;background:var(--blue);flex-shrink:0;width:36px;height:36px}
+.primary{background:var(--blue);border-radius:6px;color:white;min-height:38px;padding:0 13px}
+.primary:hover{color:white;background:#1c49b2}
+.intro{margin:9px 0 0;border-top:1px solid #dae1eb;padding-top:10px}
+#viewer>.foot{font-size:13px;min-height:28px}
+.live #skip,main:not(.live) #reset,main:not(.live) .camera-list,main:not(.live) #auto,main:not(.live) .intro,main:not(.live) #viewer>.foot{display:none}
+.camera-list{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.camera-list:focus-within{position:relative;clip-path:none;width:auto;height:auto;display:flex;justify-content:center;gap:10px;padding:7px}
+.camera-list button{min-width:31px}
+.scroll-edge{display:none}
+@media(pointer:coarse){
+ .scroll-edge{display:block;position:absolute;top:0;bottom:0;width:9px;z-index:4;touch-action:pan-y}
+}
+@media(max-width:720px){
+ .tools{gap:9px;flex-wrap:wrap;margin-top:5px}
+ .tools button,.tools output{font-size:12px}
+ .view-tools{flex-basis:174px;gap:11px;min-height:34px}
+ #repeat span,.primary svg,#auto svg,.guide-title i{display:none}
+ #play{width:30px;height:30px;min-height:30px}
+ .primary{padding:0 9px;min-height:32px}
+ #timeline{min-width:55px}
+ #film-time{font-size:11px}
+ .intro{font-size:13px;gap:6px}
+ #drag-tip.suggest-camera svg{display:none}
+ #drag-tip{font-size:10px}#drag-tip svg{width:26px;height:23px}#drag-tip span span{display:none}
+ .last .foot{gap:1px}
+ .center h2,.guide-title,.last h2{font-size:2.7vw}
+ .center h2{left:16%}
+ #input-state{font-size:2vw}
+ #status,#feature{font-size:2.5vw;min-height:3vw}
+ #status::before{width:5px;height:5px;margin-right:4px}
+ #angles{font-size:9px;padding:2px 4px}
+ .zoombar button{min-height:21px;min-width:21px;font-size:10px}.zoombar svg{width:12px}
+}
+@media(max-width:450px){
+ .tools{gap:7px;row-gap:1px}
+ .view-tools{flex-basis:100%;gap:20px;position:relative}
+ .view-tools #drag-tip{top:50%;font-size:11px;white-space:nowrap}
+ .view-tools #drag-tip.suggest-camera{background:#edf2ff;box-shadow:none;padding:4px 6px}
+ #repeat{width:28px}
+ #skip{min-width:112px}
+#auto,#reset{font-size:11px}#drag-tip{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.finger{animation:none}*,.live #lead{transition:none!important}}
+.center h2{left:5vw;transform:translateY(-50%)}
+#orbit:focus-visible{outline:0}
+#orbit:focus-visible~#projected{outline:1px solid #2458e343;outline-offset:-1px}
+#orbit:active~#projected{outline:none}
+.live:after{pointer-events:none}
+.model{clip-path:inset(0 0 8.4%)}
+@media(max-width:720px){
+ #chapters{top:87.92%;left:0;right:0;height:12.1%;background:#f4f7fc}
+ #chapters b{font-size:1.9vw;width:3.4vw;height:3.4vw;flex-shrink:0}
+ #chapters button{font-size:2.27vw;gap:.7vw;padding:0;justify-content:center;opacity:1!important}
+ #chapters button:not([aria-current=step]){color:#596d8e}
+ .early #chapters [aria-current=step]{color:var(--ink)}
+ .note{display:none}
+}
+/* Keep the measured height of the embedded stage stable at the hand-off. */
+main:not(.live) .intro,main:not(.live) #viewer>.foot{display:flex;visibility:hidden;pointer-events:none}
+/* On narrow displays replace the tiny typeset lines in the film with readable text. */
+#viewer{position:relative}
+#point-lesson{display:none}
+#lesson{
+  visibility:hidden;pointer-events:none;position:absolute;z-index:7;
+  top:min(3.72vw,55.8px);left:0;width:100%;
+  color:#24354f;font-size:min(1.42vw,21.3px);font-weight:500;
+  text-align:center;line-height:1.19;letter-spacing:-.015em;white-space:nowrap
+}
+#lesson .concise{display:none}
+#lesson strong{font-weight:700}
+#lesson b{color:#2354c7;white-space:nowrap}
+.target-step #lesson{visibility:visible}
+.live .guide-title,.live .last h2{font-size:min(1.8vw,27px)}
+#chapters button:last-child{flex:1.08}
+@media(max-width:900px){
+ .lessons{display:grid;align-items:center}
+ #point-lesson,#lesson{
+  display:block;grid-area:1/1;pointer-events:none;color:#24354f;text-align:center;
+  font-weight:500;letter-spacing:-.015em;
+  position:static;width:100%;padding:5px 4px;transform:none;
+  font-size:clamp(13px,2.2vw,16px);line-height:1.32
+ }
+ #lesson span:first-child{display:none}
+ #lesson .concise{display:inline}
+ #point-lesson{visibility:hidden;text-wrap:balance}
+ #point-lesson strong:first-child{color:#006670}
+ #point-lesson b{color:#b44110;white-space:nowrap}
+ .point-step #point-lesson{visibility:visible}
+ .point-step .stage::after{
+  content:"";position:absolute;pointer-events:none;z-index:6;
+  inset:74.5% 24% 14.2%;
+  background:linear-gradient(110deg,#eaf4f8,#eff2fa 25%,#eff2fb 78%,#edf1fb);
+  mask-image:linear-gradient(transparent,#000 11%,#000 89%,transparent)
+ }
+}
+@media(max-width:720px){
+ .live .guide-title,.live .last h2{font-size:2.65vw;left:82%}
+ .live .last h2{left:78%}
+ #chapters button{font-size:clamp(9px,2.7vw,13px);line-height:1.03;gap:1vw}
+ #chapters button span{max-width:5.6em;white-space:normal;text-wrap:balance}
+ #chapters button:last-child{flex:1.15}
+ #chapters button:last-child span{max-width:6.75em}
+}
