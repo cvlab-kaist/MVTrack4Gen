@@ -8,13 +8,13 @@
   <link rel="icon" href="story/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=20261220-9">
   <link rel="stylesheet" href="project.css?v=20261220-14">
-  <link rel="stylesheet" href="integration.css?v=20261220-10">
+  <link rel="stylesheet" href="integration.css?v=20261222-1">
   <link rel="stylesheet" href="gallery-fit.css?v=20261220-8">
   <link rel="stylesheet" href="depth/space.css?v=20261220-9">
   <link rel="stylesheet" href="studio/comparison.css?v=20261220-11">
   <link rel="stylesheet" href="contents.css?v=20261220-3">
   <script defer src="contents.js?v=20261220-1"></script>
-  <script defer src="integration.js?v=20261220-14"></script>
+  <script defer src="integration.js?v=20261222-1"></script>
   <script defer src="media/gallery.js?v=20261220-2"></script>
   <script defer src="media/angles.js?v=20261220-1"></script>
   <script defer src="media/updates.js?v=20261220-4"></script>
@@ -232,8 +232,9 @@
           <button class="icon ring" id="following" aria-label="Next scene" title="Next scene (→)"><svg><use href="#next"/></svg></button>
         </div>
       </div>
-      <div class="filmstrip" aria-label="Choose a scene"></div>
-      <p class="wheel-help">Select a scene or slider and scroll to step through it. Press Esc to release.</p>
+      <div class="filmstrip" id="scene-strip" aria-label="Choose a scene"></div>
+      <input id="scene-scroll" type="range" min="0" max="0" step="any" value="0" aria-label="Scroll scenes" aria-controls="scene-strip">
+      <p class="wheel-help">Scroll or drag the bar to browse scenes. Click a thumbnail to select it.</p>
       <dialog id="library" aria-labelledby="library-title">
         <div class="dialog-top">
           <div class="row"><h2 id="library-title">All scenes</h2><button class="icon ring" id="dismiss" aria-label="Close scene browser"><svg><use href="#x"/></svg></button></div>

@@ -26,7 +26,31 @@
 #gallery{border-top:1px solid var(--line);padding-top:clamp(32px,5vw,70px)}
 #world-stage{color:#f7fbff}
 #pointcloud{border-top:1px solid var(--line)}
-.wheel-help{font-size:13px;margin-top:9px}
+/* Keep a draggable scrollbar visible even when the OS hides overlay scrollbars. */
+#scene-strip{scroll-snap-type:none}
+#scene-scroll{
+  display:block;width:100%;height:32px;margin:0;padding:0;border:0;
+  appearance:none;background:transparent;cursor:pointer;touch-action:pan-y pinch-zoom;
+  --handle:#6175d6
+}
+#scene-scroll[hidden]{display:none}
+#scene-scroll:is(:hover,:focus-visible,:active){--handle:var(--blue)}
+#scene-scroll::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:var(--line)}
+#scene-scroll::-moz-range-track{height:8px;border-radius:8px;background:var(--line)}
+#scene-scroll::-webkit-slider-thumb{
+  appearance:none;width:var(--handle-width);height:12px;margin-top:-2px;
+  background:var(--handle);border-radius:8px;cursor:grab
+}
+#scene-scroll::-moz-range-thumb{
+  width:var(--handle-width);height:12px;border:0;
+  background:var(--handle);border-radius:8px;cursor:grab
+}
+#scene-scroll:active,#scene-scroll:active::-webkit-slider-thumb{cursor:grabbing}
+#scene-scroll:active::-moz-range-thumb{cursor:grabbing}
+@media(forced-colors:active){
+  #scene-scroll{forced-color-adjust:none;--line:GrayText;--handle:ButtonText;--blue:Highlight}
+}
+.wheel-help{font-size:13px}
 canvas[tabindex]:focus-visible{outline:3px solid #538cff;outline-offset:-3px}
 @media(max-width:760px){
  #conceptual{width:calc(100% - 32px)}

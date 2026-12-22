@@ -27,6 +27,46 @@
     return before !== view.state.zoom;
   });
 
+  // The strip remains the source of truth for touch, focus and scene changes.
+  const strip = document.getElementById("scene-strip");
+  const bar = document.getElementById("scene-scroll");
+  function syncBar() {
+    if (bar.max <= 0) return;
+    bar.value = strip.scrollLeft;
+    bar.setAttribute("aria-valuetext", Math.round(100 * bar.valueAsNumber / bar.max) + "%");
+  }
+  new ResizeObserver(() => {
+    const width = strip.clientWidth;
+    const total = strip.scrollWidth;
+    bar.max = total - width;
+    bar.hidden = total <= width;
+    if (bar.hidden) return;
+    bar.style.setProperty("--handle-width", Math.max(44, bar.clientWidth * width / total) + "px");
+    syncBar();
+  }).observe(strip);
+  strip.addEventListener("scroll", syncBar);
+
+  // A range can jump on touch-down, before the browser recognizes a page swipe.
+  // Defer that jump until a tap completes or a horizontal drag starts.
+  let tap;
+  bar.addEventListener("pointerdown", e => {
+    if (e.pointerType === "touch" && e.isPrimary) tap = {x:e.clientX, y:e.clientY};
+  });
+  bar.addEventListener("pointermove", e => {
+    if (tap && Math.abs(e.clientX - tap.x) > Math.max(6, Math.abs(e.clientY - tap.y))) tap = null;
+  });
+  bar.addEventListener("pointercancel", () => { tap = null; });
+  bar.addEventListener("pointerup", () => {
+    if (tap?.value != null) strip.scrollLeft = tap.value;
+    tap = null;
+  });
+  bar.addEventListener("input", () => {
+    if (tap) {
+      tap.value = bar.valueAsNumber;
+      syncBar();
+    } else strip.scrollLeft = bar.valueAsNumber;
+  });
+
   const groups = [
     ".teasers", ".choice", "#film-cards", ".chapters", "#angles", ".filmstrip", ".filters",
     "#world-scenes", "#lab-mode",
@@ -71,6 +111,17 @@
     if (!event.cancelable || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
     const el = document.activeElement, target = event.target;
     if (target.closest("video[controls],audio,iframe")) return;
+    if (strip.contains(target) || target === bar) {
+      // Preserve native horizontal gestures. Translate vertical wheel motion
+      // only while the strip can move, so the page scrolls at either end.
+      const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+      if (horizontal && target !== bar) return;
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? strip.clientWidth : 1;
+      const before = strip.scrollLeft;
+      strip.scrollLeft += (horizontal ? event.deltaX : event.deltaY) * unit;
+      if (strip.scrollLeft !== before) event.preventDefault();
+      return;
+    }
     const d = event.deltaY || event.deltaX;
     if (!d) return;
     const direction = Math.sign(d);
